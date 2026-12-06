@@ -16,5 +16,18 @@
       "Prebuilt PCs"
     ]
   },
-  "products": []
+  "products": [
+    {
+      "id": "p1796551437420",
+      "name": "RTX 4070 Super",
+      "category": "GPUs",
+      "price": 90000,
+      "oldPrice": 10000,
+      "condition": "New",
+      "stock": 1,
+      "image": "",
+      "featured": false,
+      "description": "wow"
+    }
+  ]
 }
