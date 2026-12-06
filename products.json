@@ -1,0 +1,22 @@
+{
+  "shop": {
+    "name": "BYTE BAZAAR",
+    "tagline": "PC parts, prebuilt rigs & accessories. Tested, honest, ready to ship.",
+    "whatsapp": "923001234567",
+    "currency": "Rs",
+    "categories": ["GPUs", "CPUs", "Motherboards", "RAM", "Storage", "Cooling", "Cases & PSUs", "Peripherals", "Prebuilt PCs"]
+  },
+  "products": [
+    { "id": "p1", "name": "GeForce RTX 4060 8GB (Placeholder)", "category": "GPUs", "price": 119000, "oldPrice": 129000, "condition": "New", "stock": 4, "image": "", "featured": true, "description": "Dual-fan 8GB GDDR6 graphics card. Great for 1080p high-refresh gaming. Sealed with warranty." },
+    { "id": "p2", "name": "Ryzen 5 5600 Processor (Placeholder)", "category": "CPUs", "price": 34500, "oldPrice": 0, "condition": "New", "stock": 10, "image": "", "featured": true, "description": "6 cores, 12 threads, AM4. Wraith Stealth cooler included." },
+    { "id": "p3", "name": "B550M Motherboard (Placeholder)", "category": "Motherboards", "price": 28500, "oldPrice": 0, "condition": "New", "stock": 6, "image": "", "featured": false, "description": "Micro-ATX AM4 board with PCIe 4.0 and M.2 slots." },
+    { "id": "p4", "name": "16GB DDR4 3200MHz Kit 2x8 (Placeholder)", "category": "RAM", "price": 12500, "oldPrice": 14000, "condition": "New", "stock": 20, "image": "", "featured": false, "description": "Dual-channel kit, XMP ready, heat spreaders." },
+    { "id": "p5", "name": "1TB NVMe SSD Gen3 (Placeholder)", "category": "Storage", "price": 16500, "oldPrice": 0, "condition": "New", "stock": 15, "image": "", "featured": true, "description": "Up to 3500MB/s read. Perfect boot and game drive." },
+    { "id": "p6", "name": "Tower Air Cooler 120mm (Placeholder)", "category": "Cooling", "price": 6500, "oldPrice": 0, "condition": "New", "stock": 12, "image": "", "featured": false, "description": "Single tower, 4 heatpipes, quiet PWM fan." },
+    { "id": "p7", "name": "650W 80+ Bronze PSU (Placeholder)", "category": "Cases & PSUs", "price": 11500, "oldPrice": 0, "condition": "New", "stock": 8, "image": "", "featured": false, "description": "Non-modular power supply with 1 year warranty." },
+    { "id": "p8", "name": "Mechanical Keyboard RGB (Placeholder)", "category": "Peripherals", "price": 8900, "oldPrice": 10500, "condition": "New", "stock": 9, "image": "", "featured": false, "description": "Hot-swappable switches, per-key RGB, USB-C." },
+    { "id": "p9", "name": "Gaming Mouse 12000 DPI (Placeholder)", "category": "Peripherals", "price": 3800, "oldPrice": 0, "condition": "New", "stock": 0, "image": "", "featured": false, "description": "Lightweight wired mouse, 6 buttons, RGB." },
+    { "id": "p10", "name": "Starter Gaming PC: R5 5600 / RTX 4060 (Placeholder)", "category": "Prebuilt PCs", "price": 225000, "oldPrice": 0, "condition": "New", "stock": 2, "image": "", "featured": true, "description": "Fully built and stress tested. 16GB RAM, 1TB NVMe, Windows ready." },
+    { "id": "p11", "name": "GTX 1660 Super 6GB (Placeholder)", "category": "GPUs", "price": 42000, "oldPrice": 0, "condition": "Used", "stock": 1, "image": "", "featured": false, "description": "Used, tested, clean. 30 day shop warranty." }
+  ]
+}
