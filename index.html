@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Byte Bazaar | PC Parts & Accessories</title>
+<meta name="description" content="PC parts, prebuilt PCs and computer accessories.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap nav">
+    <a href="./" class="logo"><i>⚡</i><span id="shopName">BYTE BAZAAR</span></a>
+    <div class="search"><input id="q" type="search" placeholder="Search GPUs, RAM, keyboards..."></div>
+    <button class="cartbtn" id="openCart">🛒 Cart <b id="cartCount">0</b></button>
+  </div>
+</header>
+
+<section class="hero wrap">
+  <span class="pill">● Now open: fresh stock weekly</span>
+  <h1>Build it. Upgrade it.<br><span>Own the setup.</span></h1>
+  <p id="tagline">PC parts, prebuilt rigs & accessories.</p>
+  <a href="#shop" class="btn primary">Browse products</a>
+  <div class="perks">
+    <div>✅ Tested before sale</div><div>🛡️ Warranty on parts</div><div>💬 Order via WhatsApp</div><div>🔧 Build advice, free</div>
+  </div>
+</section>
+
+<main class="wrap" id="shop">
+  <div class="toolbar">
+    <div class="chips" id="chips"></div>
+    <select class="sort" id="sort" aria-label="Sort products">
+      <option value="featured">Featured</option>
+      <option value="low">Price: low to high</option>
+      <option value="high">Price: high to low</option>
+      <option value="name">Name A-Z</option>
+    </select>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer class="site"><div class="wrap">© <span id="yr"></span> <span id="shopName2"></span> · All prices in PKR · Stock and prices may change · <a href="privacy.html">Privacy Policy</a></div></footer>
+
+<!-- product expander -->
+<div class="mwrap" id="mwrap" hidden>
+  <div class="mback" id="mback"></div>
+  <section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" tabindex="-1">
+    <button class="mclose" id="mclose" type="button" aria-label="Close">×</button>
+    <div class="mgal">
+      <div class="mstage" id="mstage"></div>
+      <div class="mthumbs" id="mthumbs"></div>
+    </div>
+    <div class="minfo">
+      <small id="mCat"></small>
+      <h2 id="mTitle"></h2>
+      <div class="mmeta" id="mMeta"></div>
+      <div class="mprice" id="mPrice"></div>
+      <p class="mlead" id="mLead"></p>
+      <div class="mdesc" id="mDesc"></div>
+      <div class="macts">
+        <button class="add big" id="mAdd" type="button">Add to cart</button>
+        <a class="btn ghost" id="mWa" target="_blank" rel="noopener">💬 Ask on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="overlay" id="ov"></div>
+<aside class="drawer" id="drawer">
+  <header><b>Your cart</b><button class="x" id="closeCart">×</button></header>
+  <div class="items" id="items"></div>
+  <footer>
+    <div class="total"><span>Total</span><span id="total">0</span></div>
+    <a class="wa dis" id="wa" target="_blank" rel="noopener">Order on WhatsApp</a>
+    <button class="btn ghost sm" id="clear">Clear cart</button>
+  </footer>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script src="shop.js"></script>
+</body>
+</html>

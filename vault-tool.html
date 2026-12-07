@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Vault Tool (local only)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap nav"><span class="logo"><i>🔐</i><span>VAULT TOOL</span></span></div></header>
+
+<div class="wrap" style="max-width:840px;padding:24px 20px 60px">
+
+  <div class="panel warnbox">
+    <b>Local use only. Never upload this file to your repo.</b>
+    <p class="hint" style="margin-top:6px">Open it from the folder on your own computer (double-click). Everything runs in your browser; nothing you type is sent anywhere, apart from the optional "Check token" button which only talks to api.github.com. It creates or extends <code>auth.json</code>, the encrypted login file for the admin panel.</p>
+  </div>
+
+  <div class="chips" style="margin-bottom:16px">
+    <button class="chip on" data-tab="A">Create new login file</button>
+    <button class="chip" data-tab="B">Add a user to existing file</button>
+  </div>
+
+  <section id="tabA">
+    <div class="panel">
+      <h2>1. Your GitHub repo and token</h2>
+      <div class="f">
+        <label>GitHub username / org<input id="tOwner" autocomplete="off" spellcheck="false"></label>
+        <label>Repository name<input id="tRepo" autocomplete="off" spellcheck="false"></label>
+        <label>Branch<input id="tBranch" value="main" autocomplete="off"></label>
+        <label>Fine-grained token<input id="tToken" type="password" autocomplete="off" placeholder="github_pat_..."></label>
+      </div>
+      <div class="acts" style="margin-top:12px"><button class="btn ghost sm" id="check" type="button">Check token</button></div>
+      <p class="hint" id="checkOut"></p>
+      <p class="hint">Token tips: create it at GitHub → Settings → Developer settings → Fine-grained tokens. Choose <b>Only select repositories</b> → your shop repo, permission <b>Contents: Read and write</b>, nothing else, and set an expiry. If it expires or you revoke it, just run this tool again.</p>
+    </div>
+
+    <div class="panel">
+      <h2>2. Staff accounts</h2>
+      <div id="uList"></div>
+      <div class="acts" style="margin-top:10px">
+        <button class="btn ghost sm" id="addRow" type="button">+ Add another user</button>
+        <label class="inl"><input type="checkbox" id="showPw"> Show passwords</label>
+      </div>
+      <p class="hint">Usernames: letters, numbers, dot, dash, underscore. Passwords: 14+ characters, random is best (use Generate). Each person gets their own login. Passwords are never stored anywhere readable, so write them down or send them privately.</p>
+    </div>
+
+    <div class="acts"><button class="btn primary" id="mk" type="button">Create auth.json</button></div>
+    <div class="msg" id="outA" role="status"></div>
+  </section>
+
+  <section id="tabB" hidden>
+    <div class="panel">
+      <h2>Add a user</h2>
+      <div class="f">
+        <label class="wide">Current auth.json file<input id="bFile" type="file" accept=".json,application/json"></label>
+        <label>Existing username<input id="bUser" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+        <label>Existing password<input id="bPass" type="password" autocomplete="off"></label>
+        <label>New username<input id="nUser" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+        <label>New password<input id="nPass" type="password" autocomplete="new-password"></label>
+      </div>
+      <div class="acts" style="margin-top:12px"><button class="btn ghost sm" id="nGen" type="button">Generate password</button></div>
+      <p class="hint">To remove someone, don't edit the file: revoke the GitHub token, make a new one and create a brand new file in the first tab with only the people who should keep access.</p>
+    </div>
+    <div class="acts"><button class="btn primary" id="bGo" type="button">Create updated auth.json</button></div>
+    <div class="msg" id="outB" role="status"></div>
+  </section>
+</div>
+
+<script src="vault.js"></script>
+<script>
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const USER_RE = /^[a-z0-9._-]{2,32}$/i;
+
+  function msg(sel, cls, html) { const el = $(sel); el.className = 'msg ' + cls; el.innerHTML = html; }
+  function download(obj) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 2) + '\n'], { type: 'application/json' }));
+    a.download = 'auth.json'; document.body.appendChild(a); a.click(); a.remove();
+  }
+  const busy = (btn, on, label) => { btn.disabled = on; if (label) btn.textContent = on ? 'Working... (a few seconds)' : label; };
+
+  // tabs
+  document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
+    document.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('on', x === b));
+    $('#tabA').hidden = b.dataset.tab !== 'A'; $('#tabB').hidden = b.dataset.tab !== 'B';
+  });
+
+  // user rows
+  function addRow() {
+    const d = document.createElement('div'); d.className = 'urow';
+    d.innerHTML = '<input class="u" placeholder="username" autocomplete="off" autocapitalize="off" spellcheck="false">' +
+      '<input class="p" type="password" placeholder="password" autocomplete="new-password">' +
+      '<button type="button" class="btn ghost sm gen">Generate</button><button type="button" class="btn ghost sm del" title="Remove">✕</button>';
+    $('#uList').appendChild(d);
+    if ($('#showPw').checked) d.querySelector('.p').type = 'text';
+  }
+  $('#uList').addEventListener('click', e => {
+    const row = e.target.closest('.urow'); if (!row) return;
+    if (e.target.closest('.gen')) { const p = row.querySelector('.p'); p.value = Vault.randomPassword(20); p.type = 'text'; }
+    if (e.target.closest('.del') && document.querySelectorAll('.urow').length > 1) row.remove();
+  });
+  $('#addRow').onclick = addRow;
+  $('#showPw').onchange = e => document.querySelectorAll('.urow .p').forEach(p => p.type = e.target.checked ? 'text' : 'password');
+  addRow(); addRow();
+
+  // token check (optional)
+  $('#check').onclick = async () => {
+    const o = $('#tOwner').value.trim(), r = $('#tRepo').value.trim(), t = $('#tToken').value.trim();
+    if (!o || !r || !t) return $('#checkOut').textContent = 'Fill in username, repo and token first.';
+    $('#checkOut').textContent = 'Checking...';
+    try {
+      const res = await fetch(`https://api.github.com/repos/${encodeURIComponent(o)}/${encodeURIComponent(r)}`, { headers: { Authorization: 'Bearer ' + t, Accept: 'application/vnd.github+json' } });
+      const j = await res.json().catch(() => ({}));
+      if (!res.ok) return $('#checkOut').textContent = '✗ GitHub says: ' + (j.message || res.status);
+      $('#checkOut').textContent = j.permissions && j.permissions.push === false
+        ? '⚠ Repo reachable but this token cannot write to it. Give it Contents: Read and write.'
+        : '✓ Token works and can reach ' + j.full_name + '.';
+    } catch (e) { $('#checkOut').textContent = '✗ Could not reach GitHub (offline?). You can still continue.'; }
+  };
+
+  // create new vault
+  $('#mk').onclick = async () => {
+    const o = $('#tOwner').value.trim(), r = $('#tRepo').value.trim(), b = $('#tBranch').value.trim() || 'main', t = $('#tToken').value.trim();
+    if (!o || !r || !t) return msg('#outA', 'err', 'Fill in the GitHub username, repo and token.');
+    const users = [...document.querySelectorAll('.urow')].map(row => ({ user: row.querySelector('.u').value.trim().toLowerCase(), pass: row.querySelector('.p').value }));
+    const seen = new Set();
+    for (const u of users) {
+      if (!USER_RE.test(u.user)) return msg('#outA', 'err', 'Invalid username "' + (u.user || '') + '". Use 2-32 letters, numbers, dot, dash or underscore.');
+      if (seen.has(u.user)) return msg('#outA', 'err', 'Duplicate username: ' + u.user);
+      seen.add(u.user);
+      const bad = Vault.checkPassword(u.pass, u.user);
+      if (bad) return msg('#outA', 'err', u.user + ': ' + bad);
+    }
+    busy($('#mk'), true, 'Create auth.json'); msg('#outA', 'info', 'Encrypting...');
+    try {
+      const vault = await Vault.create({ t, o, r, b }, users);
+      const test = await Vault.unlock(vault, users[0].user, users[0].pass);   // self-test
+      if (!test || test.secret.t !== t) throw new Error('Self-test failed');
+      download(vault);
+      msg('#outA', 'ok', '<b>Done: auth.json downloaded.</b><ol><li>Upload it to the <b>root of your repo</b>, next to index.html (it is safe to be public: it only holds encrypted data).</li><li>Give each person only their own username and password: <b>' + users.map(u => u.user).join(', ') + '</b>.</li><li>Open your admin page and log in.</li></ol>Passwords are not stored anywhere, so keep them somewhere safe.');
+      $('#tToken').value = ''; document.querySelectorAll('.urow .p').forEach(p => p.value = '');
+    } catch (e) { msg('#outA', 'err', 'Something went wrong: ' + e.message); }
+    finally { busy($('#mk'), false, 'Create auth.json'); }
+  };
+
+  // add user to existing vault
+  $('#nGen').onclick = () => { $('#nPass').value = Vault.randomPassword(20); $('#nPass').type = 'text'; };
+  $('#bGo').onclick = async () => {
+    const f = $('#bFile').files[0], eu = $('#bUser').value.trim(), ep = $('#bPass').value;
+    const nu = $('#nUser').value.trim().toLowerCase(), np = $('#nPass').value;
+    if (!f || !eu || !ep) return msg('#outB', 'err', 'Choose your current auth.json and enter an existing login.');
+    if (!USER_RE.test(nu)) return msg('#outB', 'err', 'Invalid new username. Use 2-32 letters, numbers, dot, dash or underscore.');
+    const bad = Vault.checkPassword(np, nu); if (bad) return msg('#outB', 'err', bad);
+    busy($('#bGo'), true, 'Create updated auth.json'); msg('#outB', 'info', 'Working...');
+    try {
+      const vault = JSON.parse(await f.text());
+      const un = await Vault.unlock(vault, eu, ep);
+      if (!un) return msg('#outB', 'err', 'That existing username/password did not unlock the file.');
+      const updated = await Vault.addUser(vault, un, nu, np);
+      const test = await Vault.unlock(updated, nu, np);
+      if (!test || test.secret.t !== un.secret.t) throw new Error('Self-test failed');
+      download(updated);
+      msg('#outB', 'ok', '<b>Done: updated auth.json downloaded.</b> Replace the old auth.json in your repo with it. New user: <b>' + nu + '</b>.');
+      $('#bPass').value = ''; $('#nPass').value = '';
+    } catch (e) { msg('#outB', 'err', 'Something went wrong: ' + e.message); }
+    finally { busy($('#bGo'), false, 'Create updated auth.json'); }
+  };
+})();
+</script>
+</body>
+</html>

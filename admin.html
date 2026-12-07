@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>Staff Login | Shop</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap nav">
+  <a href="index.html" class="logo"><i>⚙</i><span>ADMIN</span></a>
+  <div class="navr">
+    <span class="who" id="who" hidden></span>
+    <a href="index.html" class="btn ghost sm">← View shop</a>
+    <button class="btn ghost sm" id="logout" type="button" hidden>Log out</button>
+  </div>
+</div></header>
+
+<!-- LOGIN (nothing below works without a valid login) -->
+<main class="wrap lockwrap" id="lock">
+  <form class="panel" id="loginForm" method="post" action="#" autocomplete="on">
+    <h2>🔒 Staff login</h2>
+    <p class="hint" id="lockNote">Authorised staff only. There is no sign-up: accounts are created by the shop owner.</p>
+    <div class="f" style="margin-top:14px">
+      <label class="wide">Username<input id="lUser" name="username" autocomplete="username" autocapitalize="off" spellcheck="false" required></label>
+      <label class="wide">Password<input id="lPass" name="password" type="password" autocomplete="current-password" required></label>
+    </div>
+    <div class="acts" style="margin-top:16px"><button class="btn primary" id="lBtn" type="submit">Log in</button></div>
+    <p class="err" id="lErr" role="alert"></p>
+  </form>
+</main>
+
+<!-- ADMIN (hidden until login) -->
+<div class="wrap" id="app" hidden style="padding-top:24px;padding-bottom:60px">
+
+  <div class="bar">
+    <span class="st" id="status">Loading...</span>
+    <button class="btn ghost sm" id="reload" type="button">Reload from GitHub</button>
+    <button class="btn ghost sm" id="dl" type="button">Download JSON</button>
+    <button class="btn primary sm" id="publish" type="button" disabled>Publish to GitHub</button>
+  </div>
+
+  <div class="panel">
+    <h2 id="formTitle">Add product</h2>
+    <div class="f">
+      <label class="wide">Name<input id="fName" placeholder="e.g. RTX 4070 Super 12GB"></label>
+      <label>Category<select id="fCat"></select></label>
+      <label>Condition<select id="fCond"><option>New</option><option>Used</option><option>Refurbished</option></select></label>
+      <label>Price<input id="fPrice" type="number" min="0" placeholder="0"></label>
+      <label>Old price (optional, shows a sale badge)<input id="fOld" type="number" min="0" placeholder="0"></label>
+      <label>Stock quantity<input id="fStock" type="number" min="0" value="1"></label>
+      <label>Featured<select id="fFeat"><option value="0">No</option><option value="1">Yes (shown first)</option></select></label>
+      <label class="wide">Short description (shown on the product card)<input id="fDesc" maxlength="160" placeholder="One or two lines"></label>
+      <label class="wide">Full details (shown when the product is opened: specs, warranty, condition notes)<textarea id="fDetails" placeholder="Line breaks are kept. Example:&#10;• 8GB GDDR6&#10;• 3 months warranty&#10;• Box and cables included"></textarea></label>
+
+      <div class="wide">
+        <span class="lbl">Photos: the first one is the cover, up to 7 in total</span>
+        <div class="gal-grid" id="gal"></div>
+        <div class="acts">
+          <button class="btn ghost sm" id="pickFiles" type="button">＋ Upload photos</button>
+          <input id="fFiles" type="file" accept="image/*" multiple hidden>
+          <input id="fImgUrl" class="urlin" placeholder="or paste an https:// image link">
+          <button class="btn ghost sm" id="addUrl" type="button">Add link</button>
+        </div>
+        <p class="hint">Photos are resized automatically and saved to the images/ folder of your repo when you publish. Use ← → to reorder; the first photo becomes the cover.</p>
+      </div>
+    </div>
+    <div class="acts" style="margin-top:14px">
+      <button class="btn primary sm" id="save" type="button">Add product</button>
+      <button class="btn ghost sm" id="cancel" type="button" hidden>Cancel edit</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Products <span id="count" style="color:var(--muted);font-weight:400"></span></h2>
+    <div style="overflow:auto"><table class="t">
+      <thead><tr><th></th><th>Name</th><th class="hm">Category</th><th>Price</th><th>Stock</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </div>
+
+  <div class="panel">
+    <h2>Shop settings</h2>
+    <div class="f">
+      <label>Shop name<input id="sName"></label>
+      <label>WhatsApp number (country code, no +)<input id="sWa" placeholder="923001234567"></label>
+      <label>Contact email (optional, shown in privacy policy)<input id="sMail" type="email" placeholder="shop@example.com"></label>
+      <label>Currency label<input id="sCur" placeholder="Rs"></label>
+      <label class="wide">Tagline<input id="sTag"></label>
+      <label class="wide">Categories (comma separated)<input id="sCats"></label>
+    </div>
+    <div class="acts" style="margin-top:12px"><button class="btn primary sm" id="saveSettings" type="button">Apply settings</button></div>
+    <p class="hint">Changes stay in this page until you press <b>Publish to GitHub</b>. The live site updates about a minute after publishing. You are logged out automatically after 15 minutes of inactivity.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="vault.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
