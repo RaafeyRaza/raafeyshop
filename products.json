@@ -1,6 +1,6 @@
 {
   "shop": {
-    "name": "Random",
+    "name": "Meow Store",
     "tagline": "PC parts, prebuilt rigs & accessories. Tested, honest, ready to ship.",
     "whatsapp": "923356184238",
     "currency": "Rs",
@@ -17,23 +17,5 @@
     ],
     "email": "shop@raafey.me"
   },
-  "products": [
-    {
-      "id": "pmxel6pek14bf4a2e",
-      "name": "Numbers 1, 2 and 3",
-      "category": "Prebuilt PCs",
-      "price": 20000,
-      "oldPrice": 30000,
-      "condition": "Used",
-      "stock": 200,
-      "image": "images/mxel6dv9-5d937ca3.jpg",
-      "images": [
-        "images/mxel6dvr-83a549d7.jpg",
-        "images/mxel6dwd-c99df900.jpg"
-      ],
-      "featured": false,
-      "description": "Nice information",
-      "details": "Additional information and\nbullet points\n- nice\n- number one\n- number two\n- number three"
-    }
-  ]
+  "products": []
 }
