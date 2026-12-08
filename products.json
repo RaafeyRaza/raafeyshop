@@ -25,10 +25,10 @@
       "price": 20000,
       "oldPrice": 30000,
       "condition": "Used",
-      "stock": 1,
-      "image": "images/mxel6dvr-83a549d7.jpg",
+      "stock": 200,
+      "image": "images/mxel6dv9-5d937ca3.jpg",
       "images": [
-        "images/mxel6dv9-5d937ca3.jpg",
+        "images/mxel6dvr-83a549d7.jpg",
         "images/mxel6dwd-c99df900.jpg"
       ],
       "featured": false,
