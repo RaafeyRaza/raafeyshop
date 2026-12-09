@@ -20,6 +20,20 @@
   },
   "products": [
     {
+      "id": "pmxg79f5e2a22f9b4",
+      "name": "Nigga",
+      "category": "Other",
+      "price": 2,
+      "oldPrice": 3,
+      "condition": "Refurbished",
+      "stock": 12,
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmsZm0Enibm9HiPmRnPwsV-KVWVZlVgrnYswzdoG77Rg&s",
+      "images": [],
+      "featured": true,
+      "description": "Slaves for sale",
+      "details": "Niggas for sale used to all sorts of cotton work and hard labor if you know what I mean\nCan be used in other ways as well (untested)\nPersonality depends upon luck. No refunds or replacements."
+    },
+    {
       "id": "pmxg6l0fad8e4535d",
       "name": "RTX 4070 Super",
       "category": "GPUs",
