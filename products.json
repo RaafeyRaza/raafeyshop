@@ -17,34 +17,5 @@
     ],
     "email": "shop@raafey.me"
   },
-  "products": [
-    {
-      "id": "pmxg4ocpu7a7903a0",
-      "name": "Lambi Ghini",
-      "category": "Cooling",
-      "price": 696969,
-      "oldPrice": 969696,
-      "condition": "New",
-      "stock": 1,
-      "image": "https://i.pinimg.com/564x/bf/0f/de/bf0fde7e6aa84c3d157d3cbf729f6990.jpg",
-      "images": [],
-      "featured": true,
-      "description": "very fast",
-      "details": "super speed\nfun ride\nvery fun"
-    },
-    {
-      "id": "pmxfz2cpkd6320a8d",
-      "name": "Cat",
-      "category": "Prebuilt PCs",
-      "price": 99999999999,
-      "oldPrice": 99,
-      "condition": "Used",
-      "stock": 2,
-      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUztqSyLyiDLCcWcOfwPzW7U1bZ7Xl2Kl9plcP1KnYL0hd7dWvnZTOyhI&s=10",
-      "images": [],
-      "featured": false,
-      "description": "Meow",
-      "details": "MEOW\nMEOW\nMEOW\nMEOW\nMEOW\nMEOW\nMEOW\nMEOW"
-    }
-  ]
+  "products": []
 }
