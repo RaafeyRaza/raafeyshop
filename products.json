@@ -19,6 +19,24 @@
   },
   "products": [
     {
+      "id": "pmxg6l0fad8e4535d",
+      "name": "RTX 4070 Super",
+      "category": "GPUs",
+      "price": 99999,
+      "oldPrice": 300000,
+      "condition": "Refurbished",
+      "stock": 1,
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0GlB4cV2JTvL0HLl73KQhKO7ZyDn2sRXJLhTsX1j_gw&s=10",
+      "images": [
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhFuEOPpT50UrBDYHgB0TAbKm_YgWH5oYE6Lkchqlfug&s=10",
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7p2UqJgtP48iSWe1Wxb0SHUPLcaWDB_xZ4Z6Kqkg_vA&s=10",
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpnfhTAHrNB-oMygsCvBiVwtybOMMSCKNMpbpdV-n4Tg&s=10"
+      ],
+      "featured": true,
+      "description": "Refurbished RTX 4070",
+      "details": "Being sold on sale due to being refurbished"
+    },
+    {
       "id": "pmxg5fvus922bfa6d",
       "name": "GIGABYTE GeForce GTX 1080 G1 Gaming 8G",
       "category": "GPUs",
