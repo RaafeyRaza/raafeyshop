@@ -20,17 +20,21 @@
   "products": [
     {
       "id": "pmxg5fvus922bfa6d",
-      "name": "Gigabyte G1 Gaming GTX 1080 8gb gpu",
+      "name": "GIGABYTE GeForce GTX 1080 G1 Gaming 8G",
       "category": "GPUs",
-      "price": 50000,
-      "oldPrice": 0,
+      "price": 55000,
+      "oldPrice": 60000,
       "condition": "Used",
       "stock": 1,
-      "image": "",
-      "images": [],
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRaMHGF2YLchHVh7TnYJI0OnrsLNtRF-4llJF1b4FMLBg&s=10",
+      "images": [
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQV8dzbLmqPTp8sNOBY5cVYV_9Ksdwrn0aVbUSeOpJCDA&s=10",
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTiaGkgtRzPIxGVqAtwa9hKzj7fhTz4Ozi3OSr4a9A5Ow&s=10",
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSILDytXextqbMqX1sXCO1cCVBEeWmejfIwa5ERdtTOXw&s"
+      ],
       "featured": true,
-      "description": "Best for beigners",
-      "details": ""
+      "description": "Best for beginner setups",
+      "details": "8GB DDR5\nBox Available\nWarranty Available"
     }
   ]
 }
