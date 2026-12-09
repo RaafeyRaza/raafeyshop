@@ -19,6 +19,20 @@
   },
   "products": [
     {
+      "id": "pmxg4ocpu7a7903a0",
+      "name": "Lambi Ghini",
+      "category": "Cooling",
+      "price": 696969,
+      "oldPrice": 969696,
+      "condition": "New",
+      "stock": 1,
+      "image": "https://i.pinimg.com/564x/bf/0f/de/bf0fde7e6aa84c3d157d3cbf729f6990.jpg",
+      "images": [],
+      "featured": true,
+      "description": "very fast",
+      "details": "super speed\nfun ride\nvery fun"
+    },
+    {
       "id": "pmxg4lnbk049f61c6",
       "name": "Hanzla Tahir",
       "category": "RAM",
