@@ -19,6 +19,20 @@
   },
   "products": [
     {
+      "id": "pmxg4lnbk049f61c6",
+      "name": "Hanzla Tahir",
+      "category": "RAM",
+      "price": 2,
+      "oldPrice": 3,
+      "condition": "Used",
+      "stock": 1,
+      "image": "https://media.contra.com/image/upload/h_160,w_160/b16frfheu9ux2vf5o9ku.avif",
+      "images": [],
+      "featured": false,
+      "description": "The original Hanzla Tahir for sale",
+      "details": "Best features\n- Chu Chu\n- Meow\n- Gop Gop Gop"
+    },
+    {
       "id": "pmxfz2cpkd6320a8d",
       "name": "Cat",
       "category": "Prebuilt PCs",
