@@ -20,6 +20,20 @@
   },
   "products": [
     {
+      "id": "pmxg8xizufb25fceb",
+      "name": "Nvidia Quadro RTX 5000 RTX3060, 1080 Ti 1050 P4000 M4000 M2000",
+      "category": "GPUs",
+      "price": 55000,
+      "oldPrice": 0,
+      "condition": "New",
+      "stock": 10,
+      "image": "https://www.olx.com.pk/item/nvidia-quadro-rtx-5000-rtx3060-1080-ti-1050-p4000-m4000-m2000-p620-iid-1122224891",
+      "images": [],
+      "featured": true,
+      "description": "NVDIA Graphic Card Available for small  and big  businesses",
+      "details": ""
+    },
+    {
       "id": "pmxg79f5e2a22f9b4",
       "name": "Nigga",
       "category": "Other",
