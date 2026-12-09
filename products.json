@@ -17,5 +17,20 @@
     ],
     "email": "shop@raafey.me"
   },
-  "products": []
+  "products": [
+    {
+      "id": "pmxfz2cpkd6320a8d",
+      "name": "Cat",
+      "category": "Prebuilt PCs",
+      "price": 99999999999,
+      "oldPrice": 99,
+      "condition": "Refurbished",
+      "stock": 0,
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUztqSyLyiDLCcWcOfwPzW7U1bZ7Xl2Kl9plcP1KnYL0hd7dWvnZTOyhI&s=10",
+      "images": [],
+      "featured": false,
+      "description": "Meow",
+      "details": "MEOW\nMEOW\nMEOW\nMEOW\nMEOW\nMEOW\nMEOW\nMEOW"
+    }
+  ]
 }
