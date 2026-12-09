@@ -17,5 +17,20 @@
     ],
     "email": "shop@raafey.me"
   },
-  "products": []
+  "products": [
+    {
+      "id": "pmxg5fvus922bfa6d",
+      "name": "Gigabyte G1 Gaming GTX 1080 8gb gpu",
+      "category": "GPUs",
+      "price": 50000,
+      "oldPrice": 0,
+      "condition": "Used",
+      "stock": 1,
+      "image": "",
+      "images": [],
+      "featured": true,
+      "description": "Best for beigners",
+      "details": ""
+    }
+  ]
 }
