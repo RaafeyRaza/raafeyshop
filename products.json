@@ -1,8 +1,8 @@
 {
   "shop": {
-    "name": "BYTE BAZAAR",
+    "name": "Test Mode",
     "tagline": "PC parts, prebuilt rigs & accessories. Tested, honest, ready to ship.",
-    "whatsapp": "923001234567",
+    "whatsapp": "923356184238",
     "currency": "Rs",
     "categories": [
       "GPUs",
@@ -15,11 +15,15 @@
       "Peripherals",
       "Prebuilt PCs"
     ],
-    "email": "",
+    "email": "shop@raafey.me",
     "maintenance": {
       "enabled": false,
       "message": ""
-    }
+    },
+    "city": "",
+    "hours": "",
+    "about": "",
+    "hideName": false
   },
   "products": [
     {
