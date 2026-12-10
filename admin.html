@@ -7,6 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
 <title>Staff Login | Shop</title>
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -36,6 +37,8 @@
 <!-- ADMIN (hidden until login) -->
 <div class="wrap" id="app" hidden style="padding-top:24px;padding-bottom:60px">
 
+  <div class="mtbanner" id="mtBanner" hidden>🛠 Maintenance mode is ON: visitors currently see only the "back soon" page. Turn it off in the Maintenance panel below.</div>
+
   <div class="bar">
     <span class="st" id="status">Loading...</span>
     <button class="btn ghost sm" id="reload" type="button">Reload from GitHub</button>
@@ -52,7 +55,7 @@
       <label>Price<input id="fPrice" type="number" min="0" placeholder="0"></label>
       <label>Old price (optional, shows a sale badge)<input id="fOld" type="number" min="0" placeholder="0"></label>
       <label>Stock quantity<input id="fStock" type="number" min="0" value="1"></label>
-      <label>Featured<select id="fFeat"><option value="0">No</option><option value="1">Yes (shown first)</option></select></label>
+      <label>Featured<select id="fFeat"><option value="0">No</option><option value="1">Yes (used by "Featured first" sort)</option></select></label>
       <label class="wide">Short description (shown on the product card)<input id="fDesc" maxlength="160" placeholder="One or two lines"></label>
       <label class="wide">Full details (shown when the product is opened: specs, warranty, condition notes)<textarea id="fDetails" placeholder="Line breaks are kept. Example:&#10;• 8GB GDDR6&#10;• 3 months warranty&#10;• Box and cables included"></textarea></label>
 
@@ -76,10 +79,18 @@
 
   <div class="panel">
     <h2>Products <span id="count" style="color:var(--muted);font-weight:400"></span></h2>
+    <p class="hint" style="margin:-4px 0 10px">Customers see products in this order. Drag the ⠿ handle, or use the ↑ ↓ ⤒ buttons, then publish.</p>
     <div style="overflow:auto"><table class="t">
-      <thead><tr><th></th><th>Name</th><th class="hm">Category</th><th>Price</th><th>Stock</th><th></th></tr></thead>
+      <thead><tr><th></th><th></th><th>Name</th><th class="hm">Category</th><th>Price</th><th>Stock</th><th></th></tr></thead>
       <tbody id="rows"></tbody>
     </table></div>
+  </div>
+
+  <div class="panel" id="mtPanel">
+    <h2>Maintenance mode <span class="pillstate" id="mtState">OFF</span></h2>
+    <p class="hint" style="margin:-4px 0 12px">When ON, visitors see only an "under maintenance" page and the whole shop is paused until you turn it off. This admin panel keeps working. The button below applies the change and publishes straight away.</p>
+    <div class="f"><label class="wide">Message shown to visitors (optional)<textarea id="mtMsg" placeholder="We're updating our stock and will be back soon. For urgent orders, message us on WhatsApp."></textarea></label></div>
+    <div class="acts" style="margin-top:12px"><button class="btn danger sm" id="mtToggle" type="button">Turn ON maintenance mode</button></div>
   </div>
 
   <div class="panel">
@@ -87,13 +98,30 @@
     <div class="f">
       <label>Shop name<input id="sName"></label>
       <label>WhatsApp number (country code, no +)<input id="sWa" placeholder="923001234567"></label>
-      <label>Contact email (optional, shown in privacy policy)<input id="sMail" type="email" placeholder="shop@example.com"></label>
+      <label>Contact email (optional)<input id="sMail" type="email" placeholder="shop@example.com"></label>
       <label>Currency label<input id="sCur" placeholder="Rs"></label>
-      <label class="wide">Tagline<input id="sTag"></label>
+      <label>City / location (optional)<input id="sCity" placeholder="e.g. Lahore"></label>
+      <label>Opening hours (optional)<input id="sHours" placeholder="e.g. Mon-Sat, 11am to 9pm"></label>
+      <label class="wide">Tagline (shown in the footer)<input id="sTag"></label>
+      <label class="wide">About us text (shown in the About section; leave a blank line between paragraphs. Empty = default text)<textarea id="sAbout" style="min-height:130px"></textarea></label>
       <label class="wide">Categories (comma separated)<input id="sCats"></label>
+
+      <div class="wide brandrow">
+        <div>
+          <span class="lbl">Logo (shown in the top bar)</span>
+          <div class="bprev" id="logoPrev">No logo yet</div>
+          <div class="acts"><button class="btn ghost sm" id="pickLogo" type="button">Upload logo</button><button class="btn ghost sm" id="rmLogo" type="button">Remove</button><input id="fLogo" type="file" accept="image/*" hidden></div>
+        </div>
+        <div>
+          <span class="lbl">Favicon (the small icon in the browser tab)</span>
+          <div class="bprev fav" id="favPrev">No favicon yet</div>
+          <div class="acts"><button class="btn ghost sm" id="pickFav" type="button">Upload favicon</button><button class="btn ghost sm" id="rmFav" type="button">Remove</button><input id="fFav" type="file" accept="image/*" hidden></div>
+        </div>
+      </div>
+      <label class="inl wide"><input type="checkbox" id="sHideName"> Hide the shop name text in the top bar (my logo already contains it)</label>
     </div>
     <div class="acts" style="margin-top:12px"><button class="btn primary sm" id="saveSettings" type="button">Apply settings</button></div>
-    <p class="hint">Changes stay in this page until you press <b>Publish to GitHub</b>. The live site updates about a minute after publishing. You are logged out automatically after 15 minutes of inactivity.</p>
+    <p class="hint">Logo and favicon are applied as soon as you upload them. Everything stays in this page until you press <b>Publish to GitHub</b>; the live site updates about a minute later. You are logged out automatically after 15 minutes of inactivity.</p>
   </div>
 </div>
 

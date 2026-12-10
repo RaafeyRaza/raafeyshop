@@ -1,9 +1,10 @@
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ICONS = {'GPUs':'🎮','CPUs':'🧠','Motherboards':'🔌','RAM':'💾','Storage':'💽','Cooling':'❄️','Cases & PSUs':'🖥️','Peripherals':'⌨️','Prebuilt PCs':'🖥️'};
+const DEFAULT_ABOUT = "We're a small, Pakistan-based shop for PC parts, prebuilt computers and accessories. We started because buying hardware shouldn't mean guessing whether a listing is honest. Every item we sell is checked, described plainly and backed by real support.\n\nWhether you're upgrading a single part or building a whole rig, message us. We're happy to help you get the right thing for your budget.";
 
 let DATA = { shop: {}, products: [] };
-let cat = 'All', query = '', sort = 'featured';
+let cat = 'All', query = '', sort = 'default';
 let cart = {};
 try { cart = JSON.parse(localStorage.getItem('cart') || '{}'); } catch (e) {}
 
@@ -11,20 +12,46 @@ const money = n => (DATA.shop.currency || 'Rs') + ' ' + Number(n).toLocaleString
 const icon = c => ICONS[c] || '📦';
 const gallery = p => [p.image, ...(Array.isArray(p.images) ? p.images : [])].filter(Boolean);
 const thumb = p => p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">` : icon(p.category);
+const waNum = () => String(DATA.shop.whatsapp || '').replace(/\D/g, '');
+const waLink = text => waNum() ? `https://wa.me/${waNum()}` + (text ? `?text=${encodeURIComponent(text)}` : '') : '';
 
 async function load() {
-  try {
-    const r = await fetch('products.json?v=' + Date.now());
-    DATA = await r.json();
-  } catch (e) { console.error(e); }
-  const s = DATA.shop || {};
-  $('#shopName').textContent = s.name || 'SHOP';
-  $('#shopName2').textContent = s.name || 'Shop';
-  $('#tagline').textContent = s.tagline || '';
-  document.title = (s.name || 'Shop') + ' | PC Parts & Accessories';
+  const r = await window.siteReady;
+  DATA = r.data;
+  if (r.maintenance) return;                       // site.js is showing the maintenance screen
+  const s = DATA.shop;
+  document.title = `${s.name || 'Shop'} | PC Parts, Gaming PCs & Accessories`;
+  $('#footTag').textContent = s.tagline || '';
   $('#yr').textContent = new Date().getFullYear();
+  document.querySelectorAll('[data-wa]').forEach(a => {
+    const l = waLink(a.dataset.wa);
+    if (l) { a.href = l; a.target = '_blank'; a.rel = 'noopener'; } else a.hidden = true;
+  });
+  fillAbout(); fillContact();
   Object.keys(cart).forEach(id => { if (!DATA.products.find(p => p.id === id)) delete cart[id]; });
-  renderChips(); renderGrid(); renderCart(); routeHash();
+  renderCats(); renderChips(); renderGrid(); renderCart(); routeHash();
+}
+
+function fillAbout() {
+  const txt = (DATA.shop.about || '').trim() || DEFAULT_ABOUT;
+  $('#aboutText').innerHTML = txt.split(/\n{2,}/).map(p => `<p>${esc(p.trim())}</p>`).join('');
+}
+
+function fillContact() {
+  const s = DATA.shop, cards = [];
+  if (waNum()) cards.push(`<div class="ccard"><div class="ic">💬</div><h3>WhatsApp</h3><p>The fastest way to reach us. Ask about a product, get build advice or place an order.</p><a class="btn wa-btn" data-wa="Hi! I have a question." target="_blank" rel="noopener" href="${esc(waLink('Hi! I have a question.'))}">Chat on +${esc(waNum())}</a></div>`);
+  if (s.email) cards.push(`<div class="ccard"><div class="ic">✉️</div><h3>Email</h3><p>Prefer email? Send us your question and we'll reply as soon as we can.</p><a class="link" href="mailto:${esc(s.email)}">${esc(s.email)}</a></div>`);
+  if (s.hours) cards.push(`<div class="ccard"><div class="ic">🕒</div><h3>Opening hours</h3><p>${esc(s.hours)}</p></div>`);
+  if (s.city) cards.push(`<div class="ccard"><div class="ic">📍</div><h3>Based in</h3><p>${esc(s.city)}. We deliver free all over Pakistan.</p></div>`);
+  $('#contactGrid').innerHTML = cards.join('') || '<div class="ccard"><div class="ic">💬</div><h3>Contact us</h3><p>Contact details are coming soon.</p></div>';
+}
+
+function renderCats() {
+  const counts = {};
+  DATA.products.forEach(p => { counts[p.category] = (counts[p.category] || 0) + 1; });
+  const order = [...(DATA.shop.categories || []), ...Object.keys(counts)].filter((c, i, a) => counts[c] && a.indexOf(c) === i);
+  $('#cats').innerHTML = order.map(c => `<button class="cat" type="button" data-cat="${esc(c)}"><span class="ci">${icon(c)}</span><b>${esc(c)}</b><small>${counts[c]} item${counts[c] === 1 ? '' : 's'}</small></button>`).join('');
+  $('#categories').hidden = !order.length;
 }
 
 function renderChips() {
@@ -42,10 +69,15 @@ function renderGrid() {
   let list = DATA.products.filter(p =>
     (cat === 'All' || p.category === cat) &&
     (!query || (p.name + ' ' + p.category + ' ' + (p.description || '') + ' ' + (p.details || '')).toLowerCase().includes(query)));
+  // "default" keeps the exact order set in the admin panel
   if (sort === 'low') list.sort((a, b) => a.price - b.price);
   else if (sort === 'high') list.sort((a, b) => b.price - a.price);
   else if (sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name));
-  else list.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+  else if (sort === 'featured') list.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+
+  const info = $('#resultInfo');
+  if (query) { info.hidden = false; info.innerHTML = `${list.length} result${list.length === 1 ? '' : 's'} for “${esc(query)}” <button type="button" id="clearSearch">Clear</button>`; }
+  else info.hidden = true;
 
   if (!list.length) { $('#grid').innerHTML = '<div class="empty">No products found.</div>'; return; }
   $('#grid').innerHTML = list.map(p => {
@@ -85,7 +117,7 @@ function renderCart() {
   const lines = entries.map(({ p, n }) => `• ${n} x ${p.name} (${money(p.price * n)})`);
   const msg = `Hi! I'd like to order:\n${lines.join('\n')}\n\nTotal: ${money(total)}`;
   wa.classList.remove('dis');
-  wa.href = `https://wa.me/${String(DATA.shop.whatsapp || '').replace(/\D/g, '')}?text=${encodeURIComponent(msg)}`;
+  wa.href = waLink(msg) || '#';
 }
 
 function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1600); }
@@ -96,6 +128,22 @@ function addToCart(id) {
   if ((cart[p.id] || 0) >= p.stock) return toast('Max stock reached');
   cart[p.id] = (cart[p.id] || 0) + 1; saveCart(); renderCart(); toast('Added to cart');
 }
+
+/* ---------- navbar: search + mobile menu ---------- */
+function setSearch(open) {
+  $('#searchpanel').hidden = !open; $('#openSearch').setAttribute('aria-expanded', String(open));
+  if (open) { $('#mnav').hidden = true; $('#q').focus(); }
+}
+$('#openSearch').onclick = () => setSearch($('#searchpanel').hidden);
+$('#qclose').onclick = () => { $('#q').value = ''; query = ''; renderGrid(); setSearch(false); };
+$('#q').addEventListener('input', e => {
+  const had = query; query = e.target.value.trim().toLowerCase();
+  if (query && cat !== 'All') { cat = 'All'; renderChips(); }
+  renderGrid();
+  if (query && !had) $('#shop').scrollIntoView({ behavior: 'smooth' });
+});
+$('#burger').onclick = () => { const open = $('#mnav').hidden; $('#mnav').hidden = !open; $('#burger').setAttribute('aria-expanded', String(open)); if (open) setSearch(false); };
+$('#mnav').addEventListener('click', e => { if (e.target.closest('a')) { $('#mnav').hidden = true; $('#burger').setAttribute('aria-expanded', 'false'); } });
 
 /* ---------- product expander ---------- */
 let cur = null, lastFocus = null;
@@ -128,7 +176,8 @@ function buildModal() {
   $('#mDesc').hidden = !p.details;
   const add = $('#mAdd'); add.dataset.id = p.id; add.disabled = out; add.textContent = out ? 'Sold out' : 'Add to cart';
   const link = location.origin + location.pathname + '#p-' + encodeURIComponent(p.id);
-  $('#mWa').href = `https://wa.me/${String(DATA.shop.whatsapp || '').replace(/\D/g, '')}?text=${encodeURIComponent(`Hi! I'm interested in: ${p.name} (${money(p.price)})\n${link}`)}`;
+  const wl = waLink(`Hi! I'm interested in: ${p.name} (${money(p.price)})\n${link}`);
+  $('#mWa').hidden = !wl; if (wl) $('#mWa').href = wl;
 
   $('#mstage').innerHTML = imgs.length
     ? `<img id="mimg" alt="">` + (imgs.length > 1
@@ -156,12 +205,16 @@ function routeHash() {
 
 /* ---------- events ---------- */
 document.addEventListener('click', e => {
-  // modal controls
   if (e.target.closest('#mclose') || e.target.id === 'mback') return closeProduct();
   const nav = e.target.closest('[data-nav]'); if (nav) return go(+nav.dataset.nav);
   const th = e.target.closest('[data-th]'); if (th) { cur.i = +th.dataset.th; return updateStage(); }
 
   const add = e.target.closest('.add'); if (add) return addToCart(add.dataset.id);
+
+  if (e.target.closest('#clearSearch')) { $('#q').value = ''; query = ''; renderGrid(); return; }
+
+  const tile = e.target.closest('.cat[data-cat]');
+  if (tile) { cat = tile.dataset.cat; query = ''; $('#q').value = ''; renderChips(); renderGrid(); $('#shop').scrollIntoView({ behavior: 'smooth' }); return; }
 
   const chip = e.target.closest('.chip'); if (chip) { cat = chip.dataset.c; renderChips(); renderGrid(); return; }
 
@@ -172,17 +225,17 @@ document.addEventListener('click', e => {
     saveCart(); renderCart(); return;
   }
 
-  // click anywhere on a product card (or its title link) opens it
   const card = e.target.closest('[data-card]');
   if (card) { e.preventDefault(); openProduct(card.dataset.card); }
 });
 
 document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && $('#mwrap').hidden && !$('#searchpanel').hidden) return setSearch(false);
   if ($('#mwrap').hidden) return;
   if (e.key === 'Escape') return closeProduct();
   if (e.key === 'ArrowLeft') return go(-1);
   if (e.key === 'ArrowRight') return go(1);
-  if (e.key === 'Tab') {            // keep focus inside the dialog
+  if (e.key === 'Tab') {
     const f = [...$('#modal').querySelectorAll('button:not([disabled]),a[href]')].filter(el => el.offsetParent !== null);
     if (!f.length) return;
     const a = document.activeElement, first = f[0], last = f[f.length - 1];
@@ -199,7 +252,6 @@ $('#mstage').addEventListener('touchend', e => {
 });
 window.addEventListener('hashchange', routeHash);
 
-$('#q').addEventListener('input', e => { query = e.target.value.trim().toLowerCase(); renderGrid(); });
 $('#sort').addEventListener('change', e => { sort = e.target.value; renderGrid(); });
 $('#openCart').onclick = () => drawer(true);
 $('#closeCart').onclick = $('#ov').onclick = () => drawer(false);

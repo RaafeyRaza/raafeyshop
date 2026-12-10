@@ -49,7 +49,7 @@
     busy(true); lockErr('');
     let res = null;
     try { res = await Vault.unlock(vault, user, pass); }
-    catch (err) { busy(false); return lockErr('Login is unavailable right now.'); }
+    catch (err) { busy(false); return lockErr('Login failed: ' + ((err && err.message) || err)); }
     $('#lPass').value = '';
     if (!res) {
       fails++; blockedUntil = Date.now() + Math.min(60000, 1000 * 2 ** Math.min(fails - 1, 6)); saveFails();
@@ -123,13 +123,15 @@
     try {
       const used = new Set();
       data.products.forEach(p => { if (p.image) used.add(p.image); (p.images || []).forEach(i => used.add(i)); });
+      if (data.shop.logo) used.add(data.shop.logo);
+      if (data.shop.favicon) used.add(data.shop.favicon);
       for (const [path, img] of Object.entries(pending)) {
         if (!used.has(path)) { delete pending[path]; continue; }
         let s; try { s = (await gh(`${contents(path)}?ref=${encodeURIComponent(session.branch)}&t=${Date.now()}`)).sha; } catch (e) {}
         await gh(contents(path), { method: 'PUT', body: JSON.stringify({ message: `Add image ${path} (by ${session.user})`, content: img.b64, branch: session.branch, sha: s }) });
         delete pending[path];
       }
-      const body = { message: `Update products (by ${session.user})`, content: b64enc(JSON.stringify(data, null, 2) + '\n'), branch: session.branch };
+      const body = { message: `Update shop (by ${session.user})`, content: b64enc(JSON.stringify(data, null, 2) + '\n'), branch: session.branch };
       if (sha) body.sha = sha;
       const j = await gh(contents('products.json'), { method: 'PUT', body: JSON.stringify(body) });
       sha = j.content.sha; dirty = false;
@@ -143,23 +145,45 @@
   /* ---------- rendering ---------- */
   function normalize() { data.shop = data.shop || {}; data.shop.categories = data.shop.categories || []; data.products = data.products || []; }
   const srcFor = s => (pending[s] && pending[s].dataUrl) || s;
+  const mtOn = () => !!(data.shop.maintenance && data.shop.maintenance.enabled);
+
+  function previewBox(sel, path, empty) {
+    const el = $(sel); el.textContent = '';
+    if (!path) { el.textContent = empty; return; }
+    const im = new Image(); im.src = srcFor(path); im.alt = ''; el.appendChild(im);
+  }
 
   function renderAll() {
     const cats = [...new Set([...(data.shop.categories || []), ...data.products.map(p => p.category)])];
     const cur = $('#fCat').value;
     $('#fCat').innerHTML = cats.map(c => `<option>${esc(c)}</option>`).join('') || '<option>General</option>';
     if (cats.includes(cur)) $('#fCat').value = cur;
-    $('#sName').value = data.shop.name || ''; $('#sWa').value = data.shop.whatsapp || ''; $('#sCur').value = data.shop.currency || 'Rs';
-    $('#sMail').value = data.shop.email || ''; $('#sTag').value = data.shop.tagline || ''; $('#sCats').value = (data.shop.categories || []).join(', ');
+    const s = data.shop;
+    $('#sName').value = s.name || ''; $('#sWa').value = s.whatsapp || ''; $('#sCur').value = s.currency || 'Rs';
+    $('#sMail').value = s.email || ''; $('#sTag').value = s.tagline || ''; $('#sCats').value = (s.categories || []).join(', ');
+    $('#sCity').value = s.city || ''; $('#sHours').value = s.hours || ''; $('#sAbout').value = s.about || ''; $('#sHideName').checked = !!s.hideName;
+    previewBox('#logoPrev', s.logo, 'No logo yet'); previewBox('#favPrev', s.favicon, 'No favicon yet');
+    // maintenance
+    const on = mtOn();
+    $('#mtState').textContent = on ? 'ON' : 'OFF'; $('#mtState').classList.toggle('on', on);
+    $('#mtBanner').hidden = !on;
+    $('#mtToggle').textContent = on ? 'Turn OFF maintenance mode and reopen the shop' : 'Turn ON maintenance mode';
+    $('#mtMsg').value = (s.maintenance && s.maintenance.message) || '';
+    // products
     $('#count').textContent = `(${data.products.length})`;
-    $('#rows').innerHTML = data.products.map(p => {
+    $('#rows').innerHTML = data.products.map((p, i) => {
       const src = p.image ? srcFor(p.image) : '';
-      const n = (p.image ? 1 : 0) + (p.images || []).length;
-      return `<tr><td><div class="thumb">${src ? `<img src="${esc(src)}" alt="">` : '📦'}</div></td>
+      const n = (p.image ? 1 : 0) + (p.images || []).length, last = i === data.products.length - 1;
+      return `<tr draggable="true" data-id="${esc(p.id)}"><td class="handle" title="Drag to reorder">⠿</td>
+        <td><div class="thumb">${src ? `<img src="${esc(src)}" alt="">` : '📦'}</div></td>
         <td>${esc(p.name)}<div style="color:var(--muted);font-size:.75rem">${esc(p.condition || '')}${p.featured ? ' · ⭐ featured' : ''} · ${n} photo${n === 1 ? '' : 's'}</div></td>
         <td class="hm">${esc(p.category)}</td><td>${Number(p.price).toLocaleString('en-US')}</td><td>${esc(p.stock)}</td>
-        <td><div class="acts"><button class="btn ghost sm" type="button" data-e="${esc(p.id)}">Edit</button><button class="btn danger sm" type="button" data-x="${esc(p.id)}">Delete</button></div></td></tr>`;
-    }).join('') || '<tr><td colspan="6" style="color:var(--muted);padding:20px">No products yet.</td></tr>';
+        <td><div class="acts">
+          <button class="btn ghost sm" type="button" data-mv="up" data-id="${esc(p.id)}" title="Move up" ${i === 0 ? 'disabled' : ''}>↑</button>
+          <button class="btn ghost sm" type="button" data-mv="down" data-id="${esc(p.id)}" title="Move down" ${last ? 'disabled' : ''}>↓</button>
+          <button class="btn ghost sm" type="button" data-mv="top" data-id="${esc(p.id)}" title="Move to top" ${i === 0 ? 'disabled' : ''}>⤒</button>
+          <button class="btn ghost sm" type="button" data-e="${esc(p.id)}">Edit</button><button class="btn danger sm" type="button" data-x="${esc(p.id)}">Delete</button></div></td></tr>`;
+    }).join('') || '<tr><td colspan="7" style="color:var(--muted);padding:20px">No products yet.</td></tr>';
   }
 
   function renderGal() {
@@ -176,6 +200,7 @@
     $('#formTitle').textContent = 'Add product'; $('#save').textContent = 'Add product'; $('#cancel').hidden = true; renderGal();
   }
 
+  /* ---------- images ---------- */
   async function decodeImage(file) {
     if (window.createImageBitmap) { try { return await createImageBitmap(file); } catch (e) {} }
     // fallback: data: URLs are allowed by our Content-Security-Policy, blob: URLs are not
@@ -192,6 +217,32 @@
     if (img.close) img.close();
     const dataUrl = c.toDataURL('image/jpeg', 0.82);
     return { dataUrl, b64: dataUrl.split(',')[1] };
+  }
+  /** Brand images keep transparency (PNG). mode "logo": height <= 160. mode "fav": 64x64 square. */
+  async function brandPng(file, mode) {
+    const img = await decodeImage(file);
+    const c = document.createElement('canvas'), ctx = c.getContext('2d');
+    if (mode === 'fav') {
+      c.width = c.height = 64;
+      const k = Math.min(64 / img.width, 64 / img.height), w = img.width * k, h = img.height * k;
+      ctx.drawImage(img, (64 - w) / 2, (64 - h) / 2, w, h);
+    } else {
+      const k = Math.min(1, 160 / img.height, 640 / img.width);
+      c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k));
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+    }
+    if (img.close) img.close();
+    const dataUrl = c.toDataURL('image/png');
+    return { dataUrl, b64: dataUrl.split(',')[1] };
+  }
+  async function setBrand(file, key, mode) {
+    if (!file) return;
+    if (!/^image\//.test(file.type)) return toast('That is not an image');
+    try {
+      const r = await brandPng(file, mode);
+      const path = `images/${key}-${Date.now().toString(36)}-${rand()}.png`;
+      pending[path] = r; data.shop[key] = path; renderAll(); markDirty(); toast(`${key === 'logo' ? 'Logo' : 'Favicon'} set (publish to make it live)`);
+    } catch (e) { toast('Could not read that image (try PNG or JPG)'); }
   }
 
   /* ---------- events ---------- */
@@ -237,7 +288,16 @@
   };
   $('#cancel').onclick = resetForm;
 
+  function moveProduct(id, how) {
+    const i = data.products.findIndex(p => p.id === id); if (i < 0) return;
+    const j = how === 'top' ? 0 : how === 'up' ? i - 1 : i + 1;
+    if (j < 0 || j >= data.products.length || j === i) return;
+    const [p] = data.products.splice(i, 1); data.products.splice(j, 0, p);
+    renderAll(); markDirty();
+  }
+
   $('#rows').onclick = e => {
+    const mv = e.target.closest('[data-mv]'); if (mv) return moveProduct(mv.dataset.id, mv.dataset.mv);
     const ed = e.target.closest('[data-e]'), del = e.target.closest('[data-x]');
     if (ed) {
       const p = data.products.find(x => x.id === ed.dataset.e); if (!p) return; editing = p.id;
@@ -254,12 +314,60 @@
     }
   };
 
+  // drag and drop reordering
+  let dragId = null;
+  const clearOver = () => document.querySelectorAll('#rows tr.over,#rows tr.dragging').forEach(x => x.classList.remove('over', 'dragging'));
+  $('#rows').addEventListener('dragstart', e => {
+    const tr = e.target.closest('tr[data-id]'); if (!tr) return;
+    dragId = tr.dataset.id; tr.classList.add('dragging');
+    e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', dragId);
+  });
+  $('#rows').addEventListener('dragover', e => {
+    if (!dragId) return; e.preventDefault();
+    const tr = e.target.closest('tr[data-id]');
+    document.querySelectorAll('#rows tr.over').forEach(x => x.classList.remove('over'));
+    if (tr && tr.dataset.id !== dragId) tr.classList.add('over');
+  });
+  $('#rows').addEventListener('drop', e => {
+    e.preventDefault();
+    const tr = e.target.closest('tr[data-id]'), from = data.products.findIndex(p => p.id === dragId);
+    const to = tr ? data.products.findIndex(p => p.id === tr.dataset.id) : -1;
+    dragId = null; clearOver();
+    if (from < 0 || to < 0 || from === to) return;
+    const [p] = data.products.splice(from, 1); data.products.splice(to, 0, p);
+    renderAll(); markDirty();
+  });
+  $('#rows').addEventListener('dragend', () => { dragId = null; clearOver(); });
+
+  // brand images
+  $('#pickLogo').onclick = () => $('#fLogo').click();
+  $('#pickFav').onclick = () => $('#fFav').click();
+  $('#fLogo').onchange = e => { const f = e.target.files[0]; e.target.value = ''; setBrand(f, 'logo', 'logo'); };
+  $('#fFav').onchange = e => { const f = e.target.files[0]; e.target.value = ''; setBrand(f, 'favicon', 'fav'); };
+  $('#rmLogo').onclick = () => { if (data.shop.logo) { delete data.shop.logo; renderAll(); markDirty(); } };
+  $('#rmFav').onclick = () => { if (data.shop.favicon) { delete data.shop.favicon; renderAll(); markDirty(); } };
+
   $('#saveSettings').onclick = () => {
     Object.assign(data.shop, {
       name: $('#sName').value.trim(), whatsapp: $('#sWa').value.replace(/\D/g, ''), email: $('#sMail').value.trim(), currency: $('#sCur').value.trim() || 'Rs',
+      city: $('#sCity').value.trim(), hours: $('#sHours').value.trim(), about: $('#sAbout').value.trim(), hideName: $('#sHideName').checked,
       tagline: $('#sTag').value.trim(), categories: $('#sCats').value.split(',').map(s => s.trim()).filter(Boolean)
     });
     renderAll(); markDirty(); toast('Settings applied (not published yet)');
+  };
+
+  // maintenance mode
+  $('#mtMsg').addEventListener('input', () => {
+    data.shop.maintenance = Object.assign({ enabled: false }, data.shop.maintenance, { message: $('#mtMsg').value.trim() }); markDirty();
+  });
+  $('#mtToggle').onclick = async () => {
+    const on = !mtOn();
+    const q = on
+      ? 'Turn ON maintenance mode? Visitors will see only the "back soon" page as soon as this publishes. This also publishes any other unpublished changes.'
+      : 'Turn OFF maintenance mode and reopen the shop? This also publishes any other unpublished changes.';
+    if (!confirm(q)) return;
+    data.shop.maintenance = { enabled: on, message: $('#mtMsg').value.trim() };
+    renderAll(); markDirty(); await publish();
   };
 
   $('#dl').onclick = () => {
@@ -270,5 +378,8 @@
   addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
 
   renderGal();
-  loadVault();
+  if (!window.isSecureContext || !(window.crypto && crypto.subtle)) {
+    $('#lBtn').disabled = true; $('#lUser').disabled = true; $('#lPass').disabled = true;
+    lockErr('This page is not on a secure connection, so login cannot work. ' + (location.protocol === 'http:' ? 'Open https://' + location.host + location.pathname + ' instead, and turn on "Enforce HTTPS" in your repo under Settings → Pages.' : ''));
+  } else loadVault();
 })();

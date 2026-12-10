@@ -3,43 +3,168 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Loading...</title>
-<meta name="description" content="PC parts, prebuilt PCs and computer accessories.">
+<title>PC Parts, Gaming PCs & Accessories | Free Delivery in Pakistan</title>
+<meta name="description" content="Genuine PC parts, prebuilt gaming PCs and accessories. Tested before shipping, warranty on parts, free delivery all over Pakistan.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300e5ff'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M36 8 18 36h12l-4 20 20-30H34z' fill='%2306070b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@700;800&display=swap">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.className='pre';setTimeout(function(){document.documentElement.classList.remove('pre')},4000);</script>
 </head>
 <body>
-<header class="top">
+
+<header class="top" id="top">
   <div class="wrap nav">
-    <a href="./" class="logo"><i>⚡</i><span id="shopName">Loading...</span></a>
-    <div class="search"><input id="q" type="search" placeholder="Search GPUs, RAM, keyboards..."></div>
-    <button class="cartbtn" id="openCart">🛒 Cart <b id="cartCount">0</b></button>
+    <a href="./" class="logo"><span class="mark" id="logoMark">⚡</span><span class="brand shop-name">BYTE BAZAAR</span></a>
+    <nav class="navlinks" aria-label="Main">
+      <a href="#shop">Shop</a><a href="#why">Why us</a><a href="#delivery">Delivery &amp; warranty</a><a href="#faq">FAQ</a><a href="#about">About</a>
+    </nav>
+    <div class="navactions">
+      <button class="navbtn" id="openSearch" type="button" aria-label="Search products" aria-expanded="false">🔍 <span>Search</span></button>
+      <a class="navbtn accent" href="#contact">✉ <span>Contact</span></a>
+      <button class="cartbtn" id="openCart" type="button" aria-label="Open cart">🛒 <span class="hide-sm">Cart</span> <b id="cartCount">0</b></button>
+      <button class="navbtn burger" id="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+  <div class="searchpanel" id="searchpanel" hidden>
+    <div class="wrap">
+      <input id="q" type="search" placeholder="Search GPUs, RAM, keyboards, gaming PCs..." aria-label="Search products" autocomplete="off">
+      <button class="x" id="qclose" type="button" aria-label="Close search">×</button>
+    </div>
+  </div>
+  <div class="mnav" id="mnav" hidden>
+    <a href="#shop">Shop</a><a href="#why">Why us</a><a href="#delivery">Delivery &amp; warranty</a><a href="#faq">FAQ</a><a href="#about">About</a><a href="#contact">Contact</a>
   </div>
 </header>
 
 <section class="hero wrap">
-  <span class="pill">● Now open: fresh stock weekly</span>
-  <h1>Build it. Upgrade it.<br><span>Own the setup.</span></h1>
-  <p id="tagline">PC parts, prebuilt rigs & accessories.</p>
-  <a href="#shop" class="btn primary">Browse products</a>
-  <div class="perks">
-    <div>✅ Tested before sale</div><div>🛡️ Warranty on parts</div><div>💬 Order via WhatsApp</div><div>🔧 Build advice, free</div>
+  <div class="herogrid">
+    <div>
+      <span class="pill">🚚 Free Delivery All over Pakistan</span>
+      <h1>Genuine PC parts and gaming rigs, <span>delivered free across Pakistan.</span></h1>
+      <p class="lead">Graphics cards, processors, RAM, storage, accessories and complete gaming PCs. Every item is checked before it ships, listed honestly, and backed by real people you can talk to on WhatsApp.</p>
+      <div class="cta">
+        <a href="#shop" class="btn primary lg">Shop products</a>
+        <a href="#" class="btn ghost lg" data-wa="Hi! I have a question about a product.">💬 Chat with us</a>
+      </div>
+    </div>
+    <aside class="herocard">
+      <h3>What you get with every order</h3>
+      <ul class="checks">
+        <li>Free delivery to any city in Pakistan</li>
+        <li>Items tested and checked before dispatch</li>
+        <li>Warranty on parts, shown on each listing</li>
+        <li>Clear New / Used / Refurbished labels, no surprises</li>
+        <li>Real people on WhatsApp, before and after you buy</li>
+      </ul>
+    </aside>
+  </div>
+  <div class="trust">
+    <div><span class="ti">🚚</span><span><b>Free delivery</b><small>All over Pakistan</small></span></div>
+    <div><span class="ti">✅</span><span><b>Tested first</b><small>Checked before it ships</small></span></div>
+    <div><span class="ti">🛡️</span><span><b>Warranty</b><small>On parts, per listing</small></span></div>
+    <div><span class="ti">💬</span><span><b>Real support</b><small>Fast replies on WhatsApp</small></span></div>
   </div>
 </section>
 
-<main class="wrap" id="shop">
+<section class="sec wrap" id="categories">
+  <div class="sechead"><span class="eyebrow">Browse</span><h2>Shop by category</h2><p>Whatever you're building or upgrading, start here.</p></div>
+  <div class="cats" id="cats"></div>
+</section>
+
+<main class="sec wrap" id="shop">
+  <div class="sechead"><span class="eyebrow">Products</span><h2>Available now</h2><p>Open any product to see all its photos and full details. Prices are in PKR and delivery is free.</p></div>
   <div class="toolbar">
     <div class="chips" id="chips"></div>
     <select class="sort" id="sort" aria-label="Sort products">
-      <option value="featured">Featured</option>
+      <option value="default">Recommended</option>
+      <option value="featured">Featured first</option>
       <option value="low">Price: low to high</option>
       <option value="high">Price: high to low</option>
       <option value="name">Name A-Z</option>
     </select>
   </div>
+  <div class="resultinfo" id="resultInfo" hidden></div>
   <div class="grid" id="grid"></div>
 </main>
 
-<footer class="site"><div class="wrap">© <span id="yr"></span> <span id="shopName2"></span> · All prices in PKR · Stock and prices may change · <a href="privacy.html">Privacy Policy</a></div></footer>
+<section class="sec wrap" id="why">
+  <div class="sechead"><span class="eyebrow">Why buy from us</span><h2>Hardware you can trust</h2><p>Buying computer parts online shouldn't mean crossing your fingers. Here is how we earn your confidence.</p></div>
+  <div class="cards3">
+    <div class="fcard"><div class="ic">🔍</div><h3>Tested, not guessed</h3><p>Parts are inspected and tested before they are listed. Used items are clearly labelled as Used and their condition is described plainly.</p></div>
+    <div class="fcard"><div class="ic">🏷️</div><h3>Honest listings</h3><p>What you see is what you get: real stock counts, clear condition labels and straightforward prices with no hidden charges.</p></div>
+    <div class="fcard"><div class="ic">🛡️</div><h3>Warranty you can actually use</h3><p>Warranty terms are shown on each product. If something goes wrong, message us and we'll sort it out with you directly.</p></div>
+    <div class="fcard"><div class="ic">🚚</div><h3>Free delivery nationwide</h3><p>We deliver to every city in Pakistan at no extra cost, and pack sensitive hardware carefully so it arrives in the condition it left us.</p></div>
+    <div class="fcard"><div class="ic">🧠</div><h3>Free build advice</h3><p>Not sure what fits? Tell us your budget and what you'll use it for, and we'll help you pick compatible parts, with no pressure to buy.</p></div>
+    <div class="fcard"><div class="ic">💬</div><h3>Direct support</h3><p>No call centres or ticket systems. You talk to the people who sell and test the hardware, before and after your purchase.</p></div>
+  </div>
+</section>
+
+<section class="sec wrap" id="how">
+  <div class="sechead"><span class="eyebrow">Simple ordering</span><h2>How it works</h2><p>From choosing parts to receiving them, in four easy steps.</p></div>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>Pick your parts</h3><p>Browse the shop, open products to see photos and full details, and add what you want to your cart.</p></div>
+    <div class="step"><div class="n">2</div><h3>Send your order on WhatsApp</h3><p>Your cart turns into a ready-made message. Just press send and it reaches us instantly.</p></div>
+    <div class="step"><div class="n">3</div><h3>We confirm everything</h3><p>We check availability and confirm the price, payment method and delivery address with you before anything ships.</p></div>
+    <div class="step"><div class="n">4</div><h3>Delivered free to your door</h3><p>Your order is packed securely and sent to you anywhere in Pakistan, with delivery details shared once it ships.</p></div>
+  </div>
+</section>
+
+<section class="sec wrap policy" id="delivery">
+  <div class="sechead"><span class="eyebrow">Peace of mind</span><h2>Delivery, warranty &amp; returns</h2><p>The important details, in plain words.</p></div>
+  <div class="cards3">
+    <div class="fcard"><h3>🚚 Delivery</h3><p>Delivery is free all over Pakistan. Once your order ships we'll share the courier and tracking details. Delivery time depends on your city, and we'll confirm it when we confirm your order.</p></div>
+    <div class="fcard"><h3>🛡️ Warranty</h3><p>New parts come with the warranty shown on the product. Used and refurbished items carry the shop warranty stated in the listing. Keep your invoice and packaging in case you ever need to make a claim.</p></div>
+    <div class="fcard"><h3>📦 Damaged or not as described</h3><p>If something arrives damaged or isn't as described, message us on WhatsApp as soon as you receive it, with photos or a short unboxing video, and we'll make it right.</p></div>
+  </div>
+</section>
+
+<section class="sec wrap" id="faq">
+  <div class="sechead"><span class="eyebrow">Questions</span><h2>Frequently asked questions</h2></div>
+  <div class="faqwrap">
+    <details class="faq"><summary>How do I place an order?</summary><p>Add the products you want to your cart and press "Order on WhatsApp". It opens WhatsApp with your order already written out. Send it, and we'll reply to confirm availability, payment and delivery.</p></details>
+    <details class="faq"><summary>Is delivery really free? Where do you deliver?</summary><p>Yes. Delivery is free to every city in Pakistan. There are no delivery fees added at the end.</p></details>
+    <details class="faq"><summary>What payment methods do you accept?</summary><p>We confirm the available payment options with you on WhatsApp when we confirm your order. Nothing is ever charged through this website, and you're never asked for card details here.</p></details>
+    <details class="faq"><summary>Are your parts new or used?</summary><p>Every listing is labelled New, Used or Refurbished, and the description explains its condition. If you want more photos or details of an item, just ask.</p></details>
+    <details class="faq"><summary>Do the parts come with a warranty?</summary><p>Yes. The warranty for each item is stated in its details. Open any product to read it, or ask us if you're unsure.</p></details>
+    <details class="faq"><summary>Can you help me choose parts or check compatibility?</summary><p>Absolutely, and it's free. Tell us your budget and what you'll use the PC for, and we'll suggest parts that work well together.</p></details>
+    <details class="faq"><summary>Can I get a custom PC built?</summary><p>Yes. Send us your budget and requirements on WhatsApp and we'll recommend a build. Ready-made gaming PCs are also listed in the shop.</p></details>
+    <details class="faq"><summary>An item is out of stock. What can I do?</summary><p>Message us and we'll let you know if and when it is coming back, or suggest a good alternative.</p></details>
+  </div>
+</section>
+
+<section class="sec wrap" id="about">
+  <div class="sechead"><span class="eyebrow">About us</span><h2>Who we are</h2></div>
+  <div class="aboutgrid">
+    <div class="abouttext" id="aboutText"></div>
+    <div class="aboutcard"><h3>What we sell</h3>
+      <ul class="checks">
+        <li>PC components: GPUs, CPUs, motherboards, RAM, storage</li>
+        <li>Cooling, cases and power supplies</li>
+        <li>Keyboards, mice and other accessories</li>
+        <li>Prebuilt gaming and work PCs</li>
+        <li>Tested used and refurbished parts, labelled honestly</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="contact">
+  <div class="sechead"><span class="eyebrow">Get in touch</span><h2>Talk to a real person</h2><p>Questions about a product, a build or an order? We're happy to help.</p></div>
+  <div class="contactgrid" id="contactGrid"></div>
+</section>
+
+<footer class="site">
+  <div class="wrap fgrid">
+    <div><div class="fname shop-name">Shop</div><p id="footTag"></p></div>
+    <div><h4>Quick links</h4><a href="#shop">Shop</a><a href="#why">Why us</a><a href="#delivery">Delivery &amp; warranty</a><a href="#faq">FAQ</a><a href="#about">About</a><a href="privacy.html">Privacy Policy</a></div>
+    <div><h4>Contact</h4><a href="#" data-wa="Hi!">WhatsApp us</a><a href="#contact">All contact details</a></div>
+  </div>
+  <div class="fbottom">© <span id="yr"></span> <span class="shop-name"></span> · All prices in PKR · Stock and prices may change · <a href="privacy.html">Privacy Policy</a></div>
+</footer>
+
+<a class="fab" id="fab" href="#" data-wa="Hi! I have a question." aria-label="Chat with us on WhatsApp">💬</a>
 
 <!-- product expander -->
 <div class="mwrap" id="mwrap" hidden>
@@ -67,16 +192,18 @@
 
 <div class="overlay" id="ov"></div>
 <aside class="drawer" id="drawer">
-  <header><b>Your cart</b><button class="x" id="closeCart">×</button></header>
+  <header><b>Your cart</b><button class="x" id="closeCart" type="button" aria-label="Close cart">×</button></header>
   <div class="items" id="items"></div>
   <footer>
     <div class="total"><span>Total</span><span id="total">0</span></div>
     <a class="wa dis" id="wa" target="_blank" rel="noopener">Order on WhatsApp</a>
-    <button class="btn ghost sm" id="clear">Clear cart</button>
+    <button class="btn ghost sm" id="clear" type="button">Clear cart</button>
   </footer>
 </aside>
 <div class="toast" id="toast"></div>
 
+<noscript><p style="padding:20px;text-align:center">Please enable JavaScript to browse the shop.</p></noscript>
+<script src="site.js"></script>
 <script src="shop.js"></script>
 </body>
 </html>
