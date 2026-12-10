@@ -15,7 +15,11 @@
       "Peripherals",
       "Prebuilt PCs"
     ],
-    "email": ""
+    "email": "",
+    "maintenance": {
+      "enabled": true,
+      "message": ""
+    }
   },
   "products": [
     {
