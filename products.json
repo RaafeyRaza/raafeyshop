@@ -17,7 +17,7 @@
     ],
     "email": "shop@raafey.me",
     "maintenance": {
-      "enabled": false,
+      "enabled": true,
       "message": ""
     },
     "city": "",
