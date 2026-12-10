@@ -26,5 +26,20 @@
     "about": "",
     "hideName": false
   },
-  "products": []
+  "products": [
+    {
+      "id": "pmxh9xlkobbccc366",
+      "name": "test",
+      "category": "GPUs",
+      "price": 0,
+      "oldPrice": 0,
+      "condition": "New",
+      "stock": 1,
+      "image": "",
+      "images": [],
+      "featured": false,
+      "description": "",
+      "details": ""
+    }
+  ]
 }
