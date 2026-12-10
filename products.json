@@ -1,6 +1,6 @@
 {
   "shop": {
-    "name": "Test Mode",
+    "name": "PC Zone",
     "tagline": "PC parts, prebuilt rigs & accessories. Tested, honest, ready to ship.",
     "whatsapp": "923356184238",
     "currency": "Rs",
@@ -13,17 +13,20 @@
       "Cooling",
       "Cases & PSUs",
       "Peripherals",
-      "Prebuilt PCs"
+      "Prebuilt PCs",
+      "Other"
     ],
     "email": "shop@raafey.me",
     "maintenance": {
       "enabled": false,
       "message": ""
     },
-    "city": "",
-    "hours": "",
+    "city": "Lahore",
+    "hours": "Mon - Sat, 11am to 9pm",
     "about": "",
-    "hideName": false
+    "hideName": false,
+    "logo": "images/logo-mxh9fwf7-fa55a913.png",
+    "favicon": "images/favicon-mxh9gy3u-d7b13e3b.png"
   },
   "products": [
     {
