@@ -26,20 +26,5 @@
     "about": "",
     "hideName": false
   },
-  "products": [
-    {
-      "id": "pmxh8vgb440d705ee",
-      "name": "Test",
-      "category": "RAM",
-      "price": 100,
-      "oldPrice": 300,
-      "condition": "Used",
-      "stock": 3,
-      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFKaHKeTjw78gCKSzhlr4gMaev5wZanZ4YyoDHTXr_gA&s",
-      "images": [],
-      "featured": false,
-      "description": "tests",
-      "details": "tetsetsetsetse"
-    }
-  ]
+  "products": []
 }
