@@ -17,7 +17,7 @@
     ],
     "email": "",
     "maintenance": {
-      "enabled": true,
+      "enabled": false,
       "message": ""
     }
   },
