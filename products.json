@@ -28,11 +28,25 @@
   },
   "products": [
     {
+      "id": "pmxha2g3c454a7735",
+      "name": "wewe",
+      "category": "Motherboards",
+      "price": 0,
+      "oldPrice": 0,
+      "condition": "New",
+      "stock": 1,
+      "image": "",
+      "images": [],
+      "featured": false,
+      "description": "",
+      "details": ""
+    },
+    {
       "id": "pmxh9xlkobbccc366",
       "name": "test",
       "category": "GPUs",
       "price": 0,
-      "oldPrice": 0,
+      "oldPrice": 1,
       "condition": "New",
       "stock": 1,
       "image": "",
