@@ -28,6 +28,20 @@
   },
   "products": [
     {
+      "id": "pmy329irf543a054d",
+      "name": "Gtx 1080ti 11gb",
+      "category": "GPUs",
+      "price": 59000,
+      "oldPrice": 65000,
+      "condition": "New",
+      "stock": 10,
+      "image": "images/my329qno-d6bc93c0.jpg",
+      "images": [],
+      "featured": true,
+      "description": "Best for Beginners",
+      "details": ""
+    },
+    {
       "id": "pmxko26am6c3be6ed",
       "name": "Rtx 3070/ 3060/ 2060/ Gtx 1080 ti/ 1660 Super 1060 rx 6600 xt 580 8gb",
       "category": "GPUs",
