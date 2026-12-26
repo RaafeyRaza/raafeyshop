@@ -28,6 +28,22 @@
   },
   "products": [
     {
+      "id": "pmy4lemra236fc6ed",
+      "name": "AMD RX 480 8GB - Best For Designers & Gamers",
+      "category": "GPUs",
+      "price": 26999,
+      "oldPrice": 33999,
+      "condition": "New",
+      "stock": 10,
+      "image": "images/my4leakr-6bdb9a53.jpg",
+      "images": [
+        "images/my4leaiu-3dff9efc.jpg"
+      ],
+      "featured": true,
+      "description": "Best for students building their first gaming PC.",
+      "details": "AMD Radeon RX 480 8GB Graphics Card\n\nBest for graphic designers, video editors and budget gamers who want strong performance at a low price.\n\nFULL SPECIFICATIONS:\nGPU: AMD Radeon RX 480\nMemory: 8GB GDDR5\nMemory Bus: 256-Bit\nMemory Speed: 8 Gbps\nStream Processors: 2304\nCompute Units: 36\nBase Clock: 1120 MHz\nBoost Clock: 1266 MHz\nPorts: 1x HDMI, 3x DisplayPort, 1x DVI\nPower Connector: 1x 6-Pin\nTDP: 150W\nRecommended PSU: 450W or above\nDirectX: 12\n\nPerfect for Photoshop, Illustrator, Premiere Pro, GTA V, Valorant, CS2, Fortnite and PUBG on 1080p.\n\nFully tested and 100% working. No repair, no heating issue. Just plug and play."
+    },
+    {
       "id": "pmy4jpud579fa75b0",
       "name": "Rx 580 8gb",
       "category": "GPUs",
