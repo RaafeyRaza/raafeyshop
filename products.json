@@ -28,6 +28,20 @@
   },
   "products": [
     {
+      "id": "pmy4jpud579fa75b0",
+      "name": "Rx 580 8gb",
+      "category": "GPUs",
+      "price": 28000,
+      "oldPrice": 36000,
+      "condition": "New",
+      "stock": 100,
+      "image": "images/my4jprnd-4810e530.jpg",
+      "images": [],
+      "featured": true,
+      "description": "AMD RX 580 8GB - Best For Designers & Gamers",
+      "details": "AMD Radeon RX 580 8GB Graphics Card\n\nBest for graphic designers, video editors and budget gamers who want strong performance without spending too much.\n\nFULL SPECIFICATIONS:\nGPU: AMD Radeon RX 580\nMemory: 8GB GDDR5\nMemory Bus: 256-Bit\nMemory Speed: 8 Gbps\nStream Processors: 2304\nCompute Units: 36\nBase Clock: 1257 MHz\nBoost Clock: 1340 MHz\nPorts: 1x HDMI, 3x DisplayPort, 1x DVI\nPower Connector: 1x 8-Pin\nTDP: 185W\nRecommended PSU: 500W or above\nDirectX: 12\n\nPerfect for Photoshop, Illustrator, Premiere Pro, GTA V, Valorant, CS2, Fortnite and PUBG on 1080p.\n\nFully tested and 100% working. No repair, no heating issue. Just plug and play."
+    },
+    {
       "id": "pmy329irf543a054d",
       "name": "Gtx 1080ti 11gb",
       "category": "GPUs",
