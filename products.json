@@ -28,6 +28,26 @@
   },
   "products": [
     {
+      "id": "pmy5o8zg41e4e6962",
+      "name": "AMD RX 5600 XT 6GB - Best For Designers & Gamers",
+      "category": "GPUs",
+      "price": 44999,
+      "oldPrice": 55999,
+      "condition": "New",
+      "stock": 10,
+      "image": "images/my5o87o3-f63b6ffa.jpg",
+      "images": [
+        "images/my5o87eo-739d9a96.jpg",
+        "images/my5o87bg-f963b261.jpg",
+        "images/my5o87ho-8560a6de.jpg",
+        "images/my5o87m4-be7773f6.jpg",
+        "images/my5o87k8-05918a09.jpg"
+      ],
+      "featured": true,
+      "description": "AMD RX 5600 XT 6GB - Best For Designers & Gamers",
+      "details": "AMD Radeon RX 5600 XT 6GB Graphics Card\n\nBest for gamers, graphic designers and video editors who want strong 1080p performance with fast GDDR6 memory.\n\nFULL SPECIFICATIONS:\nGPU: AMD Radeon RX 5600 XT\nMemory: 6GB GDDR6\nMemory Bus: 192-Bit\nMemory Speed: 12 Gbps\nStream Processors: 2304\nCompute Units: 36\nBase Clock: 1130 MHz\nGame Clock: 1375 MHz\nBoost Clock: 1560 MHz\nPorts: 1x HDMI, 3x DisplayPort\nPower Connector: 1x 8-Pin\nTDP: 150W\nRecommended PSU: 500W or above\nDirectX: 12\n\nPerfect for Photoshop, Illustrator, Premiere Pro, Valorant, CS2, Fortnite, GTA V, PUBG and Apex Legends on 1080p high settings.\n\nFully tested and 100% working. No repair, no heating issue. Just plug and play."
+    },
+    {
       "id": "pmy4lemra236fc6ed",
       "name": "AMD RX 480 8GB - Best For Designers & Gamers",
       "category": "GPUs",
