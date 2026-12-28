@@ -28,6 +28,20 @@
   },
   "products": [
     {
+      "id": "pmy7ihhc6aea4eaf0",
+      "name": "MSI RX 570 4GB Armor - Best For Designers & Gamers",
+      "category": "GPUs",
+      "price": 24999,
+      "oldPrice": 31999,
+      "condition": "New",
+      "stock": 10,
+      "image": "images/my7ihfuo-1b56e7f3.jpg",
+      "images": [],
+      "featured": true,
+      "description": "MSI RX 570 4GB Armor - Best For Designers & Gamers",
+      "details": "Best for students building a budget gaming PC.\n\nMemory 4GB GDDR5\nMemory Bus 256 Bit\nStream Processors 2048\nBoost Clock 1268 MHz\nDual Fan Cooling\nPower Connector 8 Pin\nRecommended Power Supply 450W\n\nFully tested and 100 percent working.\nNo repair, no heating issue.\nJust plug and play."
+    },
+    {
       "id": "pmy5o8zg41e4e6962",
       "name": "AMD RX 5600 XT 6GB - Best For Designers & Gamers",
       "category": "GPUs",
